@@ -4,7 +4,7 @@ from . models import Page
 from datetime import datetime
 # Create your views here.
 
-def index(request):
+def index(request, permalink=''):
     pg = Page.objects.get(permalink='/')
     title = pg.title
     bodytxt = pg.bodytext
@@ -14,7 +14,7 @@ def index(request):
 		'content': pg.bodytext, # note the end-of-line comma
 		'page_list': Page.objects.all(),
 	}
-    return render(request, 'index.html', {'title': title, 'content': bodytxt, 'today': today,})
+    return render(request, 'pages/page.html', {'title': title, 'content': bodytxt, 'today': today,})
 def history(request):
     pg = Page.objects.get(permalink='/history')
     title = pg.title

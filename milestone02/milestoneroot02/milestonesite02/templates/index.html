@@ -1,4 +1,4 @@
-{% load static %}
+{% extends "base.html" %}
 <!doctype html>
 <html>
 	<head>
@@ -19,9 +19,13 @@
 				</ul>
 		</nav>
 		</aside>
-		<h1>{{ title }}</h1>
-		{% autoescape off %}
-		<p>{{ content }} {{ today }}!</p>
-		{% endautoescape %}
+		<section id="main">
+			{% block main_content %}
+				<h1>{{ title }}</h1>
+				{% autoescape off %}
+				<p>{{ content}} {{ today }}</p>
+				{% endautoescape %}
+			{% endblock main_content %}
+		</section>
 	</body>
 </html>
