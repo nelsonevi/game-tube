@@ -12,14 +12,21 @@
 				<ul>
 					{% block sidenav %}
 						<li><a href="/"></a>Home</li>
-						<li><a href="/history"></a>History</li>
-						<li><a href="/languages"></a>Languages</li>
-						<li><a href="/references"></a>References</li>
+						<li><a href="/history">History</a></li>
+						<li><a href="/languages">Languages</a></li>
+						<li><a href="/references">References</a></li>
 					{% endblock sidenav %}
 				</ul>
 		</nav>
 		</aside>
         
-		
+		<section id="main">
+			{% block main_content %}
+				<h1>{{ title }}</h1>
+				{% autoescape off %}
+				<p>{{ content}}</p>
+				{% endautoescape %}
+			{% endblock main_content %}
+		</section>
 	</body>
 </html>
