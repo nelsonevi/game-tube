@@ -13,5 +13,7 @@ def index(request, pagename=''):
         "content": pg.bodytext,
         "today": today,
     }
+    template = "index.html" if pagename == "" else "base.html"
+    return render(request, template, context)
 
-    return render(request, "base.html", context)
+

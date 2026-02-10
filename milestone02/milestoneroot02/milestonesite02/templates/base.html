@@ -7,11 +7,15 @@
 		<link href="{% static 'main.css' %}" rel="stylesheet" type="text/css">
 	</head>
 	<body>
+		<header id="header">
+			<div id="logo"><img src="{% static 'jordanflag.png' %}" width="75" height="40" alt=""/></div>
+			<div id="topbanner"><img src="{% static 'jordanview.webp' %}" width="798" height="114" alt=""/></div>
+		</header>
 		<aside id="leftsidebar">
 	    <nav id="nav">
 				<ul>
 					{% block sidenav %}
-						<li><a href="/"></a>Home</li>
+						<li><a href="/">Home</a></li>
 						<li><a href="/history">History</a></li>
 						<li><a href="/languages">Languages</a></li>
 						<li><a href="/references">References</a></li>
