@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Basic Site Template</title>
+		<link href="{% static 'main.css' %}" rel="stylesheet" type="text/css">
+	</head>
+	<body>
+		<aside id="leftsidebar">
+	    <nav id="nav">
+				<ul>
+					{% block sidenav %}
+						<li><a href="/"></a>Home</li>
+						<li><a href="/history"></a>History</li>
+						<li><a href="/languages"></a>Languages</li>
+						<li><a href="/references"></a>References</li>
+					{% endblock sidenav %}
+				</ul>
+		</nav>
+		</aside>
+		<h1>{{ title }}</h1>
+		{% autoescape off %}
+		<p>{{ content }}</p>
+		{% endautoescape %}
+	</body>
+</html>
