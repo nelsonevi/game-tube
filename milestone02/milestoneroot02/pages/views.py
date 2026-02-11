@@ -1,19 +1,21 @@
+# \simple_test_root\pages\views.py
 from django.shortcuts import render
-from django.utils import timezone
-from .models import Page
-
-
+# from django.http import HttpResponse
+from . models import Page
+from datetime import date
 def index(request, pagename=''):
-    pg = Page.objects.get(permalink="/" + pagename)  
-
-    today = timezone.now().strftime("%A %d %B %Y")
-
+    pagename = '/' + pagename
+    pg = Page.objects.get(permalink=pagename)
+    t = date.today()
+    day = t.strftime('%A')
+    dates = t.strftime('%d')
+    month = t.strftime('%B')
+    year = t.year
     context = {
-        "title": pg.title,
-        "content": pg.bodytext,
-        "today": today,
+        'title': pg.title,
+        'content': pg.bodytext,
+        'last_updated': pg.update_date,
+        'page_list': Page.objects.all(),
+        'time_of_year': f"{day} {dates} {month} {year}",
     }
-    template = "index.html" if pagename == "" else "base.html"
-    return render(request, template, context)
-
-
+    return render(request, 'pages/page.html', context)
