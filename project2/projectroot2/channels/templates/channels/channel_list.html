@@ -1,40 +1,50 @@
-<!doctype html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>GameTube Channels</title>
-</head>
-<body>
-    <h1>GameTube Channels</h1>
+{% extends "channels/base.html" %}
 
-    <h2>Featured Channels</h2>
-    {% if featured_channels %}
-        <ul>
-            {% for channel in featured_channels %}
-                <li>
-                    <strong>{{ channel.title }}</strong> - {{ channel.creator.name }}
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
+{% block title %}Channels | GameTube{% endblock %}
+
+{% block content %}
+<div class="mb-5 text-center">
+    <h1 class="display-4 fw-bold text-danger">GameTube</h1>
+    <p class="lead text-light">
+        Discover gaming YouTube channels, featured creators, and popular content.
+    </p>
+</div>
+
+<h2 class="mb-4">Featured Channels</h2>
+<div class="row g-4 mb-5">
+    {% for channel in featured_channels %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 bg-black text-light border-secondary">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">{{ channel.title }}</h5>
+                    <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
+                    <p class="card-text"><strong>Category:</strong> {{ channel.category.name }}</p>
+                    <p class="card-text">{{ channel.description|truncatewords:20 }}</p>
+                    <a href="{{ channel.youtube_link }}" class="btn btn-danger" target="_blank">Visit Channel</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
         <p>No featured channels yet.</p>
-    {% endif %}
+    {% endfor %}
+</div>
 
-    <h2>All Channels</h2>
-    {% if channels %}
-        <ul>
-            {% for channel in channels %}
-                <li>
-                    <strong>{{ channel.title }}</strong><br>
-                    Creator: {{ channel.creator.name }}<br>
-                    Category: {{ channel.category.name }}<br>
-                    {{ channel.description }}
-                </li>
-                <br>
-            {% endfor %}
-        </ul>
-    {% else %}
+<h2 class="mb-4">All Channels</h2>
+<div class="row g-4">
+    {% for channel in channels %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 bg-secondary-subtle text-dark">
+                <div class="card-body">
+                    <h5 class="card-title">{{ channel.title }}</h5>
+                    <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
+                    <p class="card-text"><strong>Category:</strong> {{ channel.category.name }}</p>
+                    <p class="card-text">{{ channel.description|truncatewords:20 }}</p>
+                    <a href="{{ channel.youtube_link }}" class="btn btn-dark" target="_blank">Visit Channel</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
         <p>No channels available yet.</p>
-    {% endif %}
-</body>
-</html>
+    {% endfor %}
+</div>
+{% endblock %}
