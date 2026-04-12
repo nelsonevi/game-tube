@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>GameTube Channels</title>
+</head>
+<body>
+    <h1>GameTube Channels</h1>
+
+    <h2>Featured Channels</h2>
+    {% if featured_channels %}
+        <ul>
+            {% for channel in featured_channels %}
+                <li>
+                    <strong>{{ channel.title }}</strong> - {{ channel.creator.name }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No featured channels yet.</p>
+    {% endif %}
+
+    <h2>All Channels</h2>
+    {% if channels %}
+        <ul>
+            {% for channel in channels %}
+                <li>
+                    <strong>{{ channel.title }}</strong><br>
+                    Creator: {{ channel.creator.name }}<br>
+                    Category: {{ channel.category.name }}<br>
+                    {{ channel.description }}
+                </li>
+                <br>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No channels available yet.</p>
+    {% endif %}
+</body>
+</html>
