@@ -15,6 +15,11 @@
     {% for channel in featured_channels %}
         <div class="col-md-6 col-lg-4">
             <div class="card h-100 bg-black text-light border-secondary">
+                {% if channel.image %}
+                    <img src="{{ channel.image.url }}" class="card-img-top" alt="{{ channel.title }}">
+                {% else %}
+                    <img src="/media/placeholder.png" class="card-img-top" alt="No image available">
+                {% endif %}
                 <div class="card-body">
                     <h5 class="card-title text-danger">{{ channel.title }}</h5>
                     <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
@@ -34,6 +39,11 @@
     {% for channel in channels %}
         <div class="col-md-6 col-lg-4">
             <div class="card h-100 bg-secondary-subtle text-dark">
+                 {% if channel.image %}
+                    <img src="{{ channel.image.url }}" class="card-img-top" alt="{{ channel.title }}">
+                {% else %}
+                    <img src="/media/placeholder.png" class="card-img-top" alt="No image available">
+    {% endif %}
                 <div class="card-body">
                     <h5 class="card-title">{{ channel.title }}</h5>
                     <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
