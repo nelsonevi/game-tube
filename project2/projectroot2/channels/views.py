@@ -1,5 +1,7 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
 from .models import Channel
+from .forms import ReviewForm
 
 
 def channel_list(request):
@@ -16,9 +18,29 @@ def channel_list(request):
 
 def channel_detail(request, slug):
     channel = get_object_or_404(Channel, slug=slug)
+    reviews = channel.reviews.all().order_by('-created_at')
+    form = ReviewForm()
 
     context = {
         'channel': channel,
+        'reviews': reviews,
+        'form': form,
     }
 
     return render(request, 'channels/channel_detail.html', context)
+
+
+@login_required
+def add_review(request, slug):
+    channel = get_object_or_404(Channel, slug=slug)
+
+    if request.method == 'POST':
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            review = form.save(commit=False)
+            review.channel = channel
+            review.user = request.user
+            review.save()
+            return redirect(f'/channels/{channel.slug}/')
+
+    return redirect(f'/channels/{channel.slug}/')
