@@ -10,6 +10,40 @@
     </p>
 </div>
 
+<div class="card bg-black border-secondary mb-5">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <label for="q" class="form-label text-light">Search Channels</label>
+                <input
+                    type="text"
+                    name="q"
+                    id="q"
+                    class="form-control"
+                    placeholder="Search by channel title"
+                    value="{{ search_query|default:'' }}"
+                >
+            </div>
+
+            <div class="col-md-4">
+                <label for="category" class="form-label text-light">Filter by Category</label>
+                <select name="category" id="category" class="form-select">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-danger w-100">Apply</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <h2 class="mb-4">Featured Channels</h2>
 <div class="row g-4 mb-5">
     {% for channel in featured_channels %}
@@ -18,7 +52,7 @@
                 {% if channel.image %}
                     <img src="{{ channel.image.url }}" class="card-img-top" alt="{{ channel.title }}">
                 {% else %}
-                    <img src="/media/placeholder.png" class="card-img-top" alt="No image available">
+                    <img src="/media/placeholder.jpg" class="card-img-top" alt="No image available">
                 {% endif %}
                 <div class="card-body">
                     <h5 class="card-title text-danger">{{ channel.title }}</h5>
@@ -30,7 +64,7 @@
             </div>
         </div>
     {% empty %}
-        <p>No featured channels yet.</p>
+        <p>No featured channels match your search.</p>
     {% endfor %}
 </div>
 
@@ -39,11 +73,11 @@
     {% for channel in channels %}
         <div class="col-md-6 col-lg-4">
             <div class="card h-100 bg-secondary-subtle text-dark">
-                 {% if channel.image %}
+                {% if channel.image %}
                     <img src="{{ channel.image.url }}" class="card-img-top" alt="{{ channel.title }}">
                 {% else %}
-                    <img src="/media/placeholder.png" class="card-img-top" alt="No image available">
-    {% endif %}
+                    <img src="/media/placeholder.jpg" class="card-img-top" alt="No image available">
+                {% endif %}
                 <div class="card-body">
                     <h5 class="card-title">{{ channel.title }}</h5>
                     <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
@@ -54,7 +88,7 @@
             </div>
         </div>
     {% empty %}
-        <p>No channels available yet.</p>
+        <p>No channels found.</p>
     {% endfor %}
 </div>
 {% endblock %}

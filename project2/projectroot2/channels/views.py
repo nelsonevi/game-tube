@@ -1,16 +1,31 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
-from .models import Channel
+from .models import Channel, Category
 from .forms import ReviewForm
 
 
 def channel_list(request):
     channels = Channel.objects.all()
     featured_channels = Channel.objects.filter(featured=True)
+    categories = Category.objects.all()
+
+    search_query = request.GET.get('q')
+    category_id = request.GET.get('category')
+
+    if search_query:
+        channels = channels.filter(title__icontains=search_query)
+        featured_channels = featured_channels.filter(title__icontains=search_query)
+
+    if category_id:
+        channels = channels.filter(category_id=category_id)
+        featured_channels = featured_channels.filter(category_id=category_id)
 
     context = {
         'channels': channels,
         'featured_channels': featured_channels,
+        'categories': categories,
+        'search_query': search_query,
+        'selected_category': category_id,
     }
 
     return render(request, 'channels/channel_list.html', context)
