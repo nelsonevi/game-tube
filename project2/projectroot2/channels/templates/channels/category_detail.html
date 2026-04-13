@@ -1,0 +1,33 @@
+{% extends "channels/base.html" %}
+
+{% block title %}{{ category.name }} | GameTube{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-danger">{{ category.name }}</h1>
+    <p class="text-light">{{ category.description|default:"No description available." }}</p>
+</div>
+
+<h2 class="mb-4">Channels in this Category</h2>
+<div class="row g-4">
+    {% for channel in category.channel_set.all %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 bg-secondary-subtle text-dark">
+                {% if channel.image %}
+                    <img src="{{ channel.image.url }}" class="card-img-top" alt="{{ channel.title }}">
+                {% else %}
+                    <img src="/media/placeholder.png" class="card-img-top" alt="No image available">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ channel.title }}</h5>
+                    <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
+                    <p class="card-text">{{ channel.description|truncatewords:20 }}</p>
+                    <a href="/channels/{{ channel.slug }}/" class="btn btn-dark">View Details</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No channels in this category yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

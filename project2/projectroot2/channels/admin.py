@@ -9,6 +9,12 @@ class ChannelAdmin(admin.ModelAdmin):
     list_filter = ('category', 'featured')
 
 
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ('name', 'slug')
+    search_fields = ('name', 'slug')
+
+
 @admin.register(Review)
 class ReviewAdmin(admin.ModelAdmin):
     list_display = ('channel', 'user', 'rating', 'created_at')
@@ -16,5 +22,4 @@ class ReviewAdmin(admin.ModelAdmin):
     list_filter = ('rating', 'created_at')
 
 
-admin.site.register(Category)
 admin.site.register(Creator)

@@ -1,0 +1,26 @@
+{% extends "channels/base.html" %}
+
+{% block title %}Categories | GameTube{% endblock %}
+
+{% block content %}
+<div class="mb-5 text-center">
+    <h1 class="display-5 fw-bold text-danger">Channel Categories</h1>
+    <p class="lead text-light">Browse gaming YouTube channels by category.</p>
+</div>
+
+<div class="row g-4">
+    {% for category in categories %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 bg-black text-light border-secondary">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">{{ category.name }}</h5>
+                    <p class="card-text">{{ category.description|default:"No description available." }}</p>
+                    <a href="/channels/categories/{{ category.slug }}/" class="btn btn-danger">View Category</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No categories available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

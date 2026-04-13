@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.views.generic import ListView, DetailView
 from .models import Channel, Category
 from .forms import ReviewForm
 
@@ -29,6 +30,20 @@ def channel_list(request):
     }
 
     return render(request, 'channels/channel_list.html', context)
+
+
+class CategoryListView(ListView):
+    model = Category
+    template_name = 'channels/category_list.html'
+    context_object_name = 'categories'
+
+
+class CategoryDetailView(DetailView):
+    model = Category
+    template_name = 'channels/category_detail.html'
+    context_object_name = 'category'
+    slug_field = 'slug'
+    slug_url_kwarg = 'slug'
 
 
 def channel_detail(request, slug):

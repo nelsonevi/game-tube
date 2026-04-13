@@ -15,7 +15,12 @@
                 <h1 class="card-title text-danger mb-3">{{ channel.title }}</h1>
 
                 <p><strong>Creator:</strong> {{ channel.creator.name }}</p>
-                <p><strong>Category:</strong> {{ channel.category.name }}</p>
+                <p>
+                    <strong>Category:</strong>
+                    <a href="/channels/categories/{{ channel.category.slug }}/" class="text-danger">
+                        {{ channel.category.name }}
+                    </a>
+                </p>
 
                 {% if channel.year_started %}
                     <p><strong>Year Started:</strong> {{ channel.year_started }}</p>
