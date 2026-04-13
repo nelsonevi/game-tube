@@ -4,8 +4,8 @@ from .models import Channel, Category, Creator
 
 @admin.register(Channel)
 class ChannelAdmin(admin.ModelAdmin):
-    list_display = ('title', 'creator', 'category', 'featured')
-    search_fields = ('title',)
+    list_display = ('title', 'slug', 'creator', 'category', 'featured')
+    search_fields = ('title', 'slug')
     list_filter = ('category', 'featured')
 
 

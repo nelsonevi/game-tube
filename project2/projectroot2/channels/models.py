@@ -20,6 +20,7 @@ class Creator(models.Model):
 
 class Channel(models.Model):
     title = models.CharField(max_length=150)
+    slug = models.SlugField(unique=True)
     description = models.TextField()
 
     creator = models.ForeignKey(Creator, on_delete=models.CASCADE)

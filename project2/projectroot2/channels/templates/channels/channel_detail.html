@@ -1,0 +1,29 @@
+{% extends "channels/base.html" %}
+
+{% block title %}{{ channel.title }} | GameTube{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card bg-black text-light border-secondary">
+            <div class="card-body p-4">
+                <h1 class="card-title text-danger mb-3">{{ channel.title }}</h1>
+
+                <p><strong>Creator:</strong> {{ channel.creator.name }}</p>
+                <p><strong>Category:</strong> {{ channel.category.name }}</p>
+
+                {% if channel.year_started %}
+                    <p><strong>Year Started:</strong> {{ channel.year_started }}</p>
+                {% endif %}
+
+                <p class="mt-4">{{ channel.description }}</p>
+
+                <div class="mt-4 d-flex gap-2">
+                    <a href="{{ channel.youtube_link }}" class="btn btn-danger" target="_blank">Visit YouTube Channel</a>
+                    <a href="/channels/" class="btn btn-outline-light">Back to Channels</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
