@@ -1,0 +1,82 @@
+{% extends "channels/base.html" %}
+
+{% block title %}Home | GameTube{% endblock %}
+
+{% block content %}
+<div class="text-center py-5 mb-5 bg-black rounded border border-secondary">
+    <h1 class="display-3 fw-bold text-danger">Welcome to GameTube</h1>
+    <p class="lead text-light mt-3">
+        Discover the biggest gaming YouTube channels, explore categories, and read community reviews.
+    </p>
+    <div class="mt-4">
+        <a href="/channels/" class="btn btn-danger btn-lg me-2">Browse Channels</a>
+        <a href="/channels/categories/" class="btn btn-outline-light btn-lg">View Categories</a>
+    </div>
+</div>
+
+<section class="mb-5">
+    <h2 class="text-danger mb-4">Featured Channels</h2>
+    <div class="row g-4">
+        {% for channel in featured_channels %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 bg-black text-light border-secondary">
+                    {% if channel.image %}
+                        <img src="{{ channel.image.url }}" class="card-img-top" alt="{{ channel.title }}">
+                    {% else %}
+                        <img src="/media/placeholder.jpg" class="card-img-top" alt="No image available">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title text-danger">{{ channel.title }}</h5>
+                        <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
+                        <p class="card-text"><strong>Category:</strong> {{ channel.category.name }}</p>
+                        <p class="card-text">{{ channel.description|truncatewords:18 }}</p>
+                        <a href="/channels/{{ channel.slug }}/" class="btn btn-danger">View Details</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No featured channels available yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="text-danger mb-4">Browse by Category</h2>
+    <div class="row g-4">
+        {% for category in categories %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 bg-secondary-subtle text-dark">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <p class="card-text">{{ category.description|default:"No description available."|truncatewords:15 }}</p>
+                        <a href="/channels/categories/{{ category.slug }}/" class="btn btn-dark">Explore Category</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No categories available yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section>
+    <h2 class="text-danger mb-4">Latest Reviews</h2>
+    <div class="row g-4">
+        {% for review in latest_reviews %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 bg-black text-light border-secondary">
+                    <div class="card-body">
+                        <h5 class="card-title text-danger">{{ review.channel.title }}</h5>
+                        <p class="mb-1"><strong>User:</strong> {{ review.user.username }}</p>
+                        <p class="mb-1"><strong>Rating:</strong> {{ review.rating }}/5</p>
+                        <p class="card-text">{{ review.comment|truncatewords:20 }}</p>
+                        <a href="/channels/{{ review.channel.slug }}/" class="btn btn-outline-light">Go to Channel</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No reviews yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

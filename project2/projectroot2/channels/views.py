@@ -5,6 +5,21 @@ from .models import Channel, Category
 from .forms import ReviewForm
 from django.urls import reverse_lazy
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
+from .models import Channel, Category, Review
+
+def home(request):
+    featured_channels = Channel.objects.filter(featured=True)[:3]
+    categories = Category.objects.all()[:6]
+    latest_reviews = Review.objects.all().order_by('-created_at')[:3]
+
+    context = {
+        'featured_channels': featured_channels,
+        'categories': categories,
+        'latest_reviews': latest_reviews,
+    }
+
+    return render(request, 'channels/home.html', context)
+
 
 def channel_list(request):
     channels = Channel.objects.all()
