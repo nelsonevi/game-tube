@@ -6,6 +6,7 @@ from .forms import ReviewForm
 from django.urls import reverse_lazy
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from .models import Channel, Category, Review
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 def home(request):
     featured_channels = Channel.objects.filter(featured=True)[:3]
@@ -67,6 +68,7 @@ class CategoryCreateView(CreateView):
     template_name = 'channels/category_form.html'
     fields = ['name', 'slug', 'description']
     success_url = reverse_lazy('category_list')
+    login_url = '/accounts/login/'
 
 
 class CategoryUpdateView(UpdateView):
@@ -76,6 +78,7 @@ class CategoryUpdateView(UpdateView):
     slug_field = 'slug'
     slug_url_kwarg = 'slug'
     success_url = reverse_lazy('category_list')
+    login_url = '/accounts/login/'
 
 
 class CategoryDeleteView(DeleteView):
@@ -84,6 +87,7 @@ class CategoryDeleteView(DeleteView):
     success_url = reverse_lazy('category_list')
     slug_field = 'slug'
     slug_url_kwarg = 'slug'
+    login_url = '/accounts/login/'
 
 
 def channel_detail(request, slug):

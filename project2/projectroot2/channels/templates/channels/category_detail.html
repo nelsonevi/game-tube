@@ -7,8 +7,12 @@
     <h1 class="text-danger">{{ category.name }}</h1>
     <p class="text-light">{{ category.description|default:"No description available." }}</p>
     <div class="d-flex gap-2">
-        <a href="/channels/categories/{{ category.slug }}/edit/" class="btn btn-outline-light">Edit Category</a>
-        <a href="/channels/categories/{{ category.slug }}/delete/" class="btn btn-outline-danger">Delete Category</a>
+    {% if user.is_authenticated %}
+<div class="d-flex gap-2">
+    <a href="/channels/categories/{{ category.slug }}/edit/" class="btn btn-outline-light">Edit Category</a>
+    <a href="/channels/categories/{{ category.slug }}/delete/" class="btn btn-outline-danger">Delete Category</a>
+</div>
+    {% endif %}
     </div>
 </div>
 
