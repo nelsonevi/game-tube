@@ -1,0 +1,27 @@
+{% extends "channels/base.html" %}
+
+{% block title %}Contact | GameTube{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card bg-black text-light border-secondary">
+            <div class="card-body p-4">
+                <h1 class="text-danger mb-4">Contact GameTube</h1>
+
+                {% if submitted %}
+                    <div class="alert alert-success">
+                        Your message was submitted successfully.
+                    </div>
+                {% else %}
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-danger">Send Message</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

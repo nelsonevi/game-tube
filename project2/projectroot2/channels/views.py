@@ -8,6 +8,7 @@ from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from .models import Channel, Category, Review
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Avg
+from django.contrib import messages
 
 def home(request):
     featured_channels = Channel.objects.filter(featured=True).annotate(avg_rating=Avg('reviews__rating'))[:3]
@@ -71,6 +72,10 @@ class CategoryCreateView(CreateView):
     success_url = reverse_lazy('category_list')
     login_url = '/accounts/login/'
 
+    def form_valid(self, form):
+        messages.success(self.request, 'Category created successfully.')
+        return super().form_valid(form)
+
 
 class CategoryUpdateView(UpdateView):
     model = Category
@@ -81,6 +86,10 @@ class CategoryUpdateView(UpdateView):
     success_url = reverse_lazy('category_list')
     login_url = '/accounts/login/'
 
+    def form_valid(self, form):
+        messages.success(self.request, 'Category updated successfully.')
+        return super().form_valid(form)
+
 
 class CategoryDeleteView(DeleteView):
     model = Category
@@ -90,6 +99,10 @@ class CategoryDeleteView(DeleteView):
     slug_url_kwarg = 'slug'
     login_url = '/accounts/login/'
 
+    def form_valid(self, form):
+        messages.success(self.request, 'Category deleted successfully.')
+        return super().form_valid(form)
+
 
 class ChannelCreateView(LoginRequiredMixin, CreateView):
     model = Channel
@@ -97,6 +110,10 @@ class ChannelCreateView(LoginRequiredMixin, CreateView):
     fields = ['title', 'slug', 'description', 'creator', 'category', 'youtube_link', 'year_started', 'image', 'featured']
     success_url = reverse_lazy('channel_list')
     login_url = '/accounts/login/'
+
+    def form_valid(self, form):
+        messages.success(self.request, 'Channel created successfully.')
+        return super().form_valid(form)
 
 
 class ChannelUpdateView(LoginRequiredMixin, UpdateView):
@@ -108,6 +125,10 @@ class ChannelUpdateView(LoginRequiredMixin, UpdateView):
     success_url = reverse_lazy('channel_list')
     login_url = '/accounts/login/'
 
+    def form_valid(self, form):
+        messages.success(self.request, 'Channel updated successfully.')
+        return super().form_valid(form)
+
 
 class ChannelDeleteView(LoginRequiredMixin, DeleteView):
     model = Channel
@@ -116,6 +137,10 @@ class ChannelDeleteView(LoginRequiredMixin, DeleteView):
     slug_url_kwarg = 'slug'
     success_url = reverse_lazy('channel_list')
     login_url = '/accounts/login/'
+
+    def form_valid(self, form):
+        messages.success(self.request, 'Channel deleted successfully.')
+        return super().form_valid(form)
 
 
 def channel_detail(request, slug):
@@ -148,6 +173,8 @@ def add_review(request, slug):
             review.channel = channel
             review.user = request.user
             review.save()
+            messages.success(request, 'Your review was added successfully.')
             return redirect(f'/channels/{channel.slug}/')
 
+    messages.error(request, 'There was a problem submitting your review.')
     return redirect(f'/channels/{channel.slug}/')

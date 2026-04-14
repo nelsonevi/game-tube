@@ -3,10 +3,17 @@ from .models import Review
 
 
 class ReviewForm(forms.ModelForm):
+    RATING_CHOICES = [
+        (1, '1 - Very Poor'),
+        (2, '2 - Poor'),
+        (3, '3 - Average'),
+        (4, '4 - Good'),
+        (5, '5 - Excellent'),
+    ]
+
+    rating = forms.ChoiceField(choices=RATING_CHOICES, widget=forms.Select(attrs={'class': 'form-select'}))
+    comment = forms.CharField(widget=forms.Textarea(attrs={'class': 'form-control', 'rows': 4}))
+
     class Meta:
         model = Review
         fields = ['rating', 'comment']
-        widgets = {
-            'rating': forms.NumberInput(attrs={'min': 1, 'max': 5, 'class': 'form-control'}),
-            'comment': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
-        }

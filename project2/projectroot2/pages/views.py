@@ -1,21 +1,23 @@
-# \simple_test_root\pages\views.py
 from django.shortcuts import render
-# from django.http import HttpResponse
-from . models import Page
-from datetime import date
-def index(request, pagename=''):
-    pagename = '/' + pagename
-    pg = Page.objects.get(permalink=pagename)
-    t = date.today()
-    day = t.strftime('%A')
-    dates = t.strftime('%d')
-    month = t.strftime('%B')
-    year = t.year
+from .contact import ContactForm
+
+
+def contact(request):
+    submitted = False
+
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            submitted = True
+            form = ContactForm()
+    else:
+        form = ContactForm()
+        if 'submitted' in request.GET:
+            submitted = True
+
     context = {
-        'title': pg.title,
-        'content': pg.bodytext,
-        'last_updated': pg.update_date,
-        'page_list': Page.objects.all(),
-        'time_of_year': f"{day} {dates} {month} {year}",
+        'form': form,
+        'submitted': submitted,
     }
-    return render(request, 'pages/page.html', context)
+
+    return render(request, 'pages/contact.html', context)
