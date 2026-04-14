@@ -21,11 +21,14 @@
             <div class="col-md-6 col-lg-4">
                 <div class="card h-100 bg-black text-light border-secondary">
                     {% if channel.image %}
-                        <img src="{{ channel.image.url }}" class="card-img-top" alt="{{ channel.title }}">
+                        <img src="{{ channel.image.url }}" class="card-img-top fixed-img" alt="{{ channel.title }}">
                     {% else %}
-                        <img src="/media/placeholder.jpg" class="card-img-top" alt="No image available">
+                        <img src="/media/placeholder.jpg" class="card-img-top fixed-img" alt="No image available">
                     {% endif %}
                     <div class="card-body">
+                        {% if channel.featured %}
+                            <span class="badge bg-danger mb-2">Featured</span>
+                        {% endif %}
                         <h5 class="card-title text-danger">{{ channel.title }}</h5>
                         <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
                         <p class="card-text"><strong>Category:</strong> {{ channel.category.name }}</p>

@@ -24,7 +24,7 @@
                     value="{{ search_query|default:'' }}"
                 >
             </div>
-
+            
             <div class="col-md-4">
                 <label for="category" class="form-label text-light">Filter by Category</label>
                 <select name="category" id="category" class="form-select">
@@ -43,7 +43,9 @@
         </form>
     </div>
 </div>
-
+<p class="text-light mb-4">
+                Showing {{ total_channels }} channels
+            </p>
 {% if user.is_authenticated %}
     <div class="mb-4 text-center">
         <a href="/channels/add/" class="btn btn-danger">Add Channel</a>
@@ -56,11 +58,14 @@
         <div class="col-md-6 col-lg-4">
             <div class="card h-100 bg-black text-light border-secondary">
                 {% if channel.image %}
-                    <img src="{{ channel.image.url }}" class="card-img-top" alt="{{ channel.title }}">
+                    <img src="{{ channel.image.url }}" class="card-img-top fixed-img" alt="{{ channel.title }}">
                 {% else %}
-                    <img src="/media/placeholder.jpg" class="card-img-top" alt="No image available">
+                    <img src="/media/placeholder.jpg" class="card-img-top fixed-img" alt="No image available">
                 {% endif %}
                 <div class="card-body">
+                    {% if channel.featured %}
+                        <span class="badge bg-danger mb-2">Featured</span>
+                    {% endif %}
                     <h5 class="card-title text-danger">{{ channel.title }}</h5>
                     <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
                     <p class="card-text"><strong>Category:</strong> {{ channel.category.name }}</p>
@@ -89,11 +94,14 @@
         <div class="col-md-6 col-lg-4">
             <div class="card h-100 bg-secondary-subtle text-dark">
                 {% if channel.image %}
-                    <img src="{{ channel.image.url }}" class="card-img-top" alt="{{ channel.title }}">
+                    <img src="{{ channel.image.url }}" class="card-img-top fixed-img" alt="{{ channel.title }}">
                 {% else %}
-                    <img src="/media/placeholder.jpg" class="card-img-top" alt="No image available">
+                    <img src="/media/placeholder.jpg" class="card-img-top fixed-img" alt="No image available">
                 {% endif %}
                 <div class="card-body">
+                    {% if channel.featured %}
+                        <span class="badge bg-danger mb-2">Featured</span>
+                    {% endif %}
                     <h5 class="card-title">{{ channel.title }}</h5>
                     <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
                     <p class="card-text"><strong>Category:</strong> {{ channel.category.name }}</p>
@@ -105,7 +113,7 @@
                     <p class="card-text">{{ channel.description|truncatewords:20 }}</p>
                     <a href="/channels/{{ channel.slug }}/" class="btn btn-dark">View Details</a>
                     {% if user.is_authenticated %}
-                        <a href="/channels/{{ channel.slug }}/edit/" class="btn btn-outline-light">Edit</a>
+                        <a href="/channels/{{ channel.slug }}/edit/" class="btn btn-outline-dark">Edit</a>
                         <a href="/channels/{{ channel.slug }}/delete/" class="btn btn-outline-danger">Delete</a>
                     {% endif %}
                 </div>

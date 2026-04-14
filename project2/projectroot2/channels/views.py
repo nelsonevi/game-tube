@@ -46,6 +46,7 @@ def channel_list(request):
         'categories': categories,
         'search_query': search_query,
         'selected_category': category_id,
+        'total_channels': channels.count(),
     }
 
     return render(request, 'channels/channel_list.html', context)
