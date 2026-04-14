@@ -58,6 +58,11 @@
                     <h5 class="card-title text-danger">{{ channel.title }}</h5>
                     <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
                     <p class="card-text"><strong>Category:</strong> {{ channel.category.name }}</p>
+                    {% if channel.avg_rating %}
+                        <p class="card-text"><strong>Average Rating:</strong> {{ channel.avg_rating|floatformat:1 }}/5</p>
+                    {% else %}
+                        <p class="card-text"><strong>Average Rating:</strong> No ratings yet</p>
+                    {% endif %}
                     <p class="card-text">{{ channel.description|truncatewords:20 }}</p>
                     <a href="/channels/{{ channel.slug }}/" class="btn btn-danger">View Details</a>
                 </div>
@@ -82,6 +87,11 @@
                     <h5 class="card-title">{{ channel.title }}</h5>
                     <p class="card-text"><strong>Creator:</strong> {{ channel.creator.name }}</p>
                     <p class="card-text"><strong>Category:</strong> {{ channel.category.name }}</p>
+                    {% if channel.avg_rating %}
+                        <p class="card-text"><strong>Average Rating:</strong> {{ channel.avg_rating|floatformat:1 }}/5</p>
+                    {% else %}
+                        <p class="card-text"><strong>Average Rating:</strong> No ratings yet</p>
+                    {% endif %}
                     <p class="card-text">{{ channel.description|truncatewords:20 }}</p>
                     <a href="/channels/{{ channel.slug }}/" class="btn btn-dark">View Details</a>
                 </div>

@@ -25,6 +25,13 @@
                 {% if channel.year_started %}
                     <p><strong>Year Started:</strong> {{ channel.year_started }}</p>
                 {% endif %}
+                {% if review_count > 0 %}
+                    <p><strong>Average Rating:</strong> {{ average_rating|floatformat:1 }}/5</p>
+                    <p><strong>Number of Reviews:</strong> {{ review_count }}</p>
+                {% else %}
+                    <p><strong>Average Rating:</strong> No ratings yet</p>
+                    <p><strong>Number of Reviews:</strong> 0</p>
+                {% endif %}
 
                 <p class="mt-4">{{ channel.description }}</p>
 

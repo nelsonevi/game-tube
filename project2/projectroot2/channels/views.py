@@ -7,9 +7,10 @@ from django.urls import reverse_lazy
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from .models import Channel, Category, Review
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import Avg
 
 def home(request):
-    featured_channels = Channel.objects.filter(featured=True)[:3]
+    featured_channels = Channel.objects.filter(featured=True).annotate(avg_rating=Avg('reviews__rating'))[:3]
     categories = Category.objects.all()[:6]
     latest_reviews = Review.objects.all().order_by('-created_at')[:3]
 
@@ -23,8 +24,8 @@ def home(request):
 
 
 def channel_list(request):
-    channels = Channel.objects.all()
-    featured_channels = Channel.objects.filter(featured=True)
+    channels = Channel.objects.all().annotate(avg_rating=Avg('reviews__rating'))
+    featured_channels = Channel.objects.filter(featured=True).annotate(avg_rating=Avg('reviews__rating'))
     categories = Category.objects.all()
 
     search_query = request.GET.get('q')
@@ -95,10 +96,15 @@ def channel_detail(request, slug):
     reviews = channel.reviews.all().order_by('-created_at')
     form = ReviewForm()
 
+    average_rating = reviews.aggregate(Avg('rating'))['rating__avg']
+    review_count = reviews.count()
+
     context = {
         'channel': channel,
         'reviews': reviews,
         'form': form,
+        'average_rating': average_rating,
+        'review_count': review_count,
     }
 
     return render(request, 'channels/channel_detail.html', context)
