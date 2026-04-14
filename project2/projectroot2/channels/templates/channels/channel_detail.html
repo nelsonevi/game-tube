@@ -39,6 +39,10 @@
                     <a href="{{ channel.youtube_link }}" class="btn btn-danger" target="_blank">Visit YouTube Channel</a>
                     <a href="/channels/" class="btn btn-outline-light">Back to Channels</a>
                 </div>
+                {% if user.is_authenticated %}
+                        <a href="/channels/{{ channel.slug }}/edit/" class="btn btn-outline-light">Edit</a>
+                        <a href="/channels/{{ channel.slug }}/delete/" class="btn btn-outline-danger">Delete</a>
+                    {% endif %}
             </div>
         </div>
 

@@ -91,6 +91,33 @@ class CategoryDeleteView(DeleteView):
     login_url = '/accounts/login/'
 
 
+class ChannelCreateView(LoginRequiredMixin, CreateView):
+    model = Channel
+    template_name = 'channels/channel_form.html'
+    fields = ['title', 'slug', 'description', 'creator', 'category', 'youtube_link', 'year_started', 'image', 'featured']
+    success_url = reverse_lazy('channel_list')
+    login_url = '/accounts/login/'
+
+
+class ChannelUpdateView(LoginRequiredMixin, UpdateView):
+    model = Channel
+    template_name = 'channels/channel_form.html'
+    fields = ['title', 'slug', 'description', 'creator', 'category', 'youtube_link', 'year_started', 'image', 'featured']
+    slug_field = 'slug'
+    slug_url_kwarg = 'slug'
+    success_url = reverse_lazy('channel_list')
+    login_url = '/accounts/login/'
+
+
+class ChannelDeleteView(LoginRequiredMixin, DeleteView):
+    model = Channel
+    template_name = 'channels/channel_confirm_delete.html'
+    slug_field = 'slug'
+    slug_url_kwarg = 'slug'
+    success_url = reverse_lazy('channel_list')
+    login_url = '/accounts/login/'
+
+
 def channel_detail(request, slug):
     channel = get_object_or_404(Channel, slug=slug)
     reviews = channel.reviews.all().order_by('-created_at')

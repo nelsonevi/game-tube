@@ -44,6 +44,12 @@
     </div>
 </div>
 
+{% if user.is_authenticated %}
+    <div class="mb-4 text-center">
+        <a href="/channels/add/" class="btn btn-danger">Add Channel</a>
+    </div>
+{% endif %}
+
 <h2 class="mb-4">Featured Channels</h2>
 <div class="row g-4 mb-5">
     {% for channel in featured_channels %}
@@ -65,6 +71,10 @@
                     {% endif %}
                     <p class="card-text">{{ channel.description|truncatewords:20 }}</p>
                     <a href="/channels/{{ channel.slug }}/" class="btn btn-danger">View Details</a>
+                    {% if user.is_authenticated %}
+                        <a href="/channels/{{ channel.slug }}/edit/" class="btn btn-outline-light">Edit</a>
+                        <a href="/channels/{{ channel.slug }}/delete/" class="btn btn-outline-danger">Delete</a>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -94,6 +104,10 @@
                     {% endif %}
                     <p class="card-text">{{ channel.description|truncatewords:20 }}</p>
                     <a href="/channels/{{ channel.slug }}/" class="btn btn-dark">View Details</a>
+                    {% if user.is_authenticated %}
+                        <a href="/channels/{{ channel.slug }}/edit/" class="btn btn-outline-light">Edit</a>
+                        <a href="/channels/{{ channel.slug }}/delete/" class="btn btn-outline-danger">Delete</a>
+                    {% endif %}
                 </div>
             </div>
         </div>
