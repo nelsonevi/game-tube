@@ -3,7 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.views.generic import ListView, DetailView
 from .models import Channel, Category
 from .forms import ReviewForm
-
+from django.urls import reverse_lazy
+from django.views.generic.edit import CreateView, UpdateView, DeleteView
 
 def channel_list(request):
     channels = Channel.objects.all()
@@ -42,6 +43,30 @@ class CategoryDetailView(DetailView):
     model = Category
     template_name = 'channels/category_detail.html'
     context_object_name = 'category'
+    slug_field = 'slug'
+    slug_url_kwarg = 'slug'
+
+
+class CategoryCreateView(CreateView):
+    model = Category
+    template_name = 'channels/category_form.html'
+    fields = ['name', 'slug', 'description']
+    success_url = reverse_lazy('category_list')
+
+
+class CategoryUpdateView(UpdateView):
+    model = Category
+    template_name = 'channels/category_form.html'
+    fields = ['name', 'slug', 'description']
+    slug_field = 'slug'
+    slug_url_kwarg = 'slug'
+    success_url = reverse_lazy('category_list')
+
+
+class CategoryDeleteView(DeleteView):
+    model = Category
+    template_name = 'channels/category_confirm_delete.html'
+    success_url = reverse_lazy('category_list')
     slug_field = 'slug'
     slug_url_kwarg = 'slug'
 

@@ -6,6 +6,7 @@
 <div class="mb-5 text-center">
     <h1 class="display-5 fw-bold text-danger">Channel Categories</h1>
     <p class="lead text-light">Browse gaming YouTube channels by category.</p>
+    <a href="/channels/categories/add/" class="btn btn-danger mt-2">Add Category</a>
 </div>
 
 <div class="row g-4">
@@ -15,7 +16,11 @@
                 <div class="card-body">
                     <h5 class="card-title text-danger">{{ category.name }}</h5>
                     <p class="card-text">{{ category.description|default:"No description available." }}</p>
-                    <a href="/channels/categories/{{ category.slug }}/" class="btn btn-danger">View Category</a>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a href="/channels/categories/{{ category.slug }}/" class="btn btn-danger">View</a>
+                        <a href="/channels/categories/{{ category.slug }}/edit/" class="btn btn-outline-light">Edit</a>
+                        <a href="/channels/categories/{{ category.slug }}/delete/" class="btn btn-outline-danger">Delete</a>
+                    </div>
                 </div>
             </div>
         </div>
