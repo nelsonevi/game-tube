@@ -9,6 +9,7 @@ from .models import Channel, Category, Review
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Avg
 from django.contrib import messages
+from django.core.paginator import Paginator
 
 def home(request):
     featured_channels = Channel.objects.filter(featured=True).annotate(avg_rating=Avg('reviews__rating'))[:3]
@@ -33,17 +34,14 @@ def channel_list(request):
     category_id = request.GET.get('category')
     sort_option = request.GET.get('sort')
 
-    # 🔍 Search
     if search_query:
         channels = channels.filter(title__icontains=search_query)
         featured_channels = featured_channels.filter(title__icontains=search_query)
 
-    # 🧩 Filter
     if category_id:
         channels = channels.filter(category_id=category_id)
         featured_channels = featured_channels.filter(category_id=category_id)
 
-    # 🔽 Sorting
     if sort_option == 'title_asc':
         channels = channels.order_by('title')
     elif sort_option == 'title_desc':
@@ -53,14 +51,20 @@ def channel_list(request):
     elif sort_option == 'rating_asc':
         channels = channels.order_by('avg_rating')
 
+    total_channels = channels.count()
+
+    paginator = Paginator(channels, 6)   # 6 channels per page
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
     context = {
-        'channels': channels,
+        'page_obj': page_obj,
         'featured_channels': featured_channels,
         'categories': categories,
         'search_query': search_query,
         'selected_category': category_id,
         'selected_sort': sort_option,
-        'total_channels': channels.count(),
+        'total_channels': total_channels,
     }
 
     return render(request, 'channels/channel_list.html', context)
