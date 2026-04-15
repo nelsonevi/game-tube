@@ -10,46 +10,50 @@
     </p>
 </div>
 
-<div class="card bg-black border-secondary mb-5">
-    <div class="card-body">
-        <form method="get" class="row g-3">
-            <div class="col-md-6">
-                <label for="q" class="form-label text-light">Search Channels</label>
-                <input
-                    type="text"
-                    name="q"
-                    id="q"
-                    class="form-control"
-                    placeholder="Search by channel title"
-                    value="{{ search_query|default:'' }}"
-                >
-            </div>
-            
-<div class="col-md-3">
-    <label for="sort" class="form-label text-light">Sort By</label>
-    <select name="sort" id="sort" class="form-select">
-        <option value="">Default</option>
-        <option value="title_asc" {% if selected_sort == "title_asc" %}selected{% endif %}>
-            A–Z
-        </option>
-        <option value="title_desc" {% if selected_sort == "title_desc" %}selected{% endif %}>
-            Z–A
-        </option>
-        <option value="rating_desc" {% if selected_sort == "rating_desc" %}selected{% endif %}>
-            Highest Rated
-        </option>
-        <option value="rating_asc" {% if selected_sort == "rating_asc" %}selected{% endif %}>
-            Lowest Rated
-        </option>
-    </select>
-</div>
+<form method="get" class="row g-3">
 
-            <div class="col-md-2 d-flex align-items-end">
-                <button type="submit" class="btn btn-danger w-100">Apply</button>
-            </div>
-        </form>
+    <div class="col-md-4">
+        <label for="q" class="form-label text-light">Search Channels</label>
+        <input
+            type="text"
+            name="q"
+            id="q"
+            class="form-control"
+            placeholder="Search by channel title"
+            value="{{ search_query|default:'' }}"
+        >
     </div>
-</div>
+
+    <div class="col-md-3">
+        <label for="category" class="form-label text-light">Filter by Category</label>
+        <select name="category" id="category" class="form-select">
+            <option value="">All Categories</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}"
+                    {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label for="sort" class="form-label text-light">Sort By</label>
+        <select name="sort" id="sort" class="form-select">
+            <option value="">Default</option>
+            <option value="title_asc" {% if selected_sort == "title_asc" %}selected{% endif %}>A–Z</option>
+            <option value="title_desc" {% if selected_sort == "title_desc" %}selected{% endif %}>Z–A</option>
+            <option value="rating_desc" {% if selected_sort == "rating_desc" %}selected{% endif %}>Highest Rated</option>
+            <option value="rating_asc" {% if selected_sort == "rating_asc" %}selected{% endif %}>Lowest Rated</option>
+        </select>
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-danger w-100">Apply</button>
+    </div>
+
+</form>
+<br>
 <p class="text-light mb-4">
                 Total Channels: {{ total_channels }}
             </p>

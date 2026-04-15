@@ -53,7 +53,7 @@ def channel_list(request):
 
     total_channels = channels.count()
 
-    paginator = Paginator(channels, 6)   # 6 channels per page
+    paginator = Paginator(channels, 6) 
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
