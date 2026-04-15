@@ -1,37 +1,47 @@
-# CSC1025 Project 2 – GameTube Hub
+# CSC1025 Project 2 – GameTube
 
 ## Overview
-GameTube is a Django-based web application currently in development. The aim of the project is to create an interactive platform for exploring gaming YouTube channels such as Jacksepticeye, Markiplier, and PewDiePie.
+GameTube is a Django-based web application that allows users to explore, review, and manage gaming YouTube channels. The platform focuses on popular gaming creators such as Jacksepticeye, Markiplier, PewDiePie, and others.
 
-The project will demonstrate the use of Django for building dynamic, database-driven websites with user interaction and modern UI design.
-
----
-
-## Planned Features
-
-- Dynamic listing of gaming YouTube channels
-- Channel detail pages with descriptions and images
-- Categories for different types of gaming content
-- Admin panel for managing content
-- Image uploads for channels
-- Responsive UI using Bootstrap (CDN)
-- User authentication (login, logout, register)
-- User-generated reviews and ratings
-- Search and filtering functionality
+The project demonstrates the use of Django for building dynamic, database-driven websites with user interaction and modern UI design.
 
 ---
 
-## Project Structure (Planned)
+## Key Django Concepts Demonstrated
 
-- **pages** – Static pages (home, about, contact)
-- **channels** – Core app for channel data and functionality
-- **accounts** (optional) – User authentication
+- Models and database relationships  
+- Function-based and class-based views  
+- Template inheritance and dynamic rendering  
+- Django ORM (filtering, sorting, aggregation)  
+- Pagination using Django Paginator  
+- Form handling and validation  
+- User authentication system  
+- Static and media file handling  
+
+---
+
+## Advanced Features
+
+- Search and filtering using GET requests  
+- Sorting using `order_by()`  
+- Aggregation using `Avg()`  
+- Pagination with dynamic page navigation  
+- Conditional template rendering  
+- Dynamic UI updates based on user authentication  
+
+---
+
+## Project Structure
+
+- **channels app** – core functionality (channels, categories, reviews)  
+- **accounts app** – user authentication  
+- **pages app** – static pages (contact, references)
 
 ---
 
 ## Technologies Used
 
-- Python 3
+- Python
 - Django
 - SQLite
 - HTML / CSS
@@ -42,8 +52,21 @@ The project will demonstrate the use of Django for building dynamic, database-dr
 
 ## Setup Instructions
 
-(To be completed as development progresses)
+1. Clone the repository
 
+   ```bash
+   git clone https://gitlab.computing.dcu.ie/nelson.idowu2/2026-csc-1025-project-02.git
+2. Navigate into the project directory
+   ```bash
+   cd 2026-csc1025-project02
+   cd project2
+   cd projectroot2
+3. Start the development server
+   ```bash
+   python manage.py runserver
+4. Open in browser
+   ```bash
+   http://127.0.0.1:8000/
 ---
 
 ## Development Approach
@@ -64,15 +87,26 @@ This project follows a simplified Agile approach:
 
 ---
 
-## Future Work
+## References
 
-- Implement all planned features
-- Improve UI design
-- Add more interactive elements
+All references used in this project are listed on the website’s references page, including:
+
+- Django documentation
+- W3Schools
+- Bootstrap
+- Wikipedia
+- Official YouTube channels
+- Dcu notes
+
+---
+
+## Project Overview
+
+This project demonstrates the ability to design and implement a dynamic web application using Django, incorporating both core and advanced features such as data handling, user interaction, and modern UI design.
 
 ---
 
 ## Author
 
 - Name: Nelson Idowu
-- Module: CSC1025
+- Module: CSC1025 Developing Internet Applications
