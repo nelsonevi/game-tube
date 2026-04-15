@@ -25,17 +25,24 @@
                 >
             </div>
             
-            <div class="col-md-4">
-                <label for="category" class="form-label text-light">Filter by Category</label>
-                <select name="category" id="category" class="form-select">
-                    <option value="">All Categories</option>
-                    {% for category in categories %}
-                        <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
-                            {{ category.name }}
-                        </option>
-                    {% endfor %}
-                </select>
-            </div>
+<div class="col-md-3">
+    <label for="sort" class="form-label text-light">Sort By</label>
+    <select name="sort" id="sort" class="form-select">
+        <option value="">Default</option>
+        <option value="title_asc" {% if selected_sort == "title_asc" %}selected{% endif %}>
+            A–Z
+        </option>
+        <option value="title_desc" {% if selected_sort == "title_desc" %}selected{% endif %}>
+            Z–A
+        </option>
+        <option value="rating_desc" {% if selected_sort == "rating_desc" %}selected{% endif %}>
+            Highest Rated
+        </option>
+        <option value="rating_asc" {% if selected_sort == "rating_asc" %}selected{% endif %}>
+            Lowest Rated
+        </option>
+    </select>
+</div>
 
             <div class="col-md-2 d-flex align-items-end">
                 <button type="submit" class="btn btn-danger w-100">Apply</button>

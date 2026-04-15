@@ -21,3 +21,7 @@ def contact(request):
     }
 
     return render(request, 'pages/contact.html', context)
+
+
+def references(request):
+    return render(request, 'pages/references.html')

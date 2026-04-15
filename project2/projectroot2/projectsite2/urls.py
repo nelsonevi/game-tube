@@ -26,6 +26,7 @@ urlpatterns = [
     path('accounts/', include('django.contrib.auth.urls')),
     path('channels/', include('channels.urls')),
     path('contact/', include('pages.urls')),
+    path('references/', include('pages.reference_urls')),
     path('', home, name='home'),
 ]
 
