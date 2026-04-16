@@ -69,6 +69,19 @@ The project demonstrates the use of Django for building dynamic, database-driven
    http://127.0.0.1:8000/
 ---
 
+## Admin Login
+
+### Username: 
+```
+admin
+```
+### Password: 
+```
+computing
+```
+
+
+---
 ## Development Approach
 
 This project follows a simplified Agile approach:
