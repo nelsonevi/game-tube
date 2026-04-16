@@ -43,7 +43,7 @@ def channel_list(request):
         featured_channels = featured_channels.filter(category_id=category_id)
 
     if sort_option == 'title_asc':
-        channels = channels.order_by('title')
+        channels = channels.order_by('title')#
     elif sort_option == 'title_desc':
         channels = channels.order_by('-title')
     elif sort_option == 'rating_desc':
